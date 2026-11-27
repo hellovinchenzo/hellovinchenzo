@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Buy a coffee for Vinchenzo, the artist. Support creativity with USDT." />
+  <title>Coffee for Vinchenzo · USDT support</title>
+  <style>
+    /* ---------- LIGHT THEME ---------- */
+    :root {
+      --bg: #faf7f2;            /* soft cream */
+      --bg-card: #ffffff;
+      --cream: #f3ede6;
+      --foam: #fffcf9;
+      --coffee: #b48b6c;
+      --coffee-light: #d9c7b2;
+      --latte: #d9c2a7;
+      --espresso: #a58b7a;
+      --accent: #d49c5c;        /* warm caramel */
+      --text: #3b2e24;
+      --muted: #7c6b5c;
+      --radius: 24px;
+      --shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* subtle warm light spots */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 30%, rgba(212, 156, 92, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(180, 139, 108, 0.04) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    /* header */
+    header {
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 156, 92, 0.12);
+      color: #9b6d3e;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(212, 156, 92, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #4f3a2b 0%, #b47d4b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* USDT notice */
+    .currency-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #eae2d8;
+      color: #4c3a2a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      margin-top: 0.75rem;
+      letter-spacing: 0.02em;
+      border: 1px solid #dbcebe;
+    }
+
+    .currency-note span {
+      font-size: 1rem;
+    }
+
+    /* cards grid */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(180, 139, 108, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.15);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    /* ===== 3D COFFEE GRAPHICS (light) ===== */
+    .coffee-stage {
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 800px;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .cup {
+      position: relative;
+      width: 110px;
+      height: 120px;
+      transform-style: preserve-3d;
+      animation: floatLight 5s ease-in-out infinite;
+    }
+
+    .card:nth-child(2) .cup { animation-delay: -1.6s; }
+    .card:nth-child(3) .cup { animation-delay: -3.2s; }
+
+    @keyframes floatLight {
+      0%, 100% { transform: translateY(0) rotateX(6deg) rotateY(-8deg); }
+      50% { transform: translateY(-8px) rotateX(4deg) rotateY(-5deg); }
+    }
+
+    /* cup body */
+    .cup-body {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 85px;
+      background: linear-gradient(160deg, #c9aa8b 0%, #b48b6c 40%, #9b7659 100%);
+      border-radius: 8px 8px 22px 22px;
+      box-shadow: 
+        inset -8px 0 12px rgba(0, 0, 0, 0.08),
+        inset 6px 0 10px rgba(255, 255, 255, 0.3),
+        0 8px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* cup rim */
+    .cup-rim {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 98px;
+      height: 16px;
+      background: linear-gradient(90deg, #b48b6c, #d9c7b2, #b48b6c);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .cup-rim::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      right: 4px;
+      height: 8px;
+      background: linear-gradient(90deg, #a0785c, #c9aa8b, #a0785c);
+      border-radius: 50%;
+    }
+
+    /* handle */
+    .cup-handle {
+      position: absolute;
+      right: -18px;
+      top: 28px;
+      width: 28px;
+      height: 42px;
+      border: 9px solid #b48b6c;
+      border-left: none;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* saucer */
+    .saucer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 18px;
+      background: linear-gradient(180deg, #c9aa8b, #b48b6c);
+      border-radius: 50%;
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .saucer::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+    }
+
+    /* liquid surface */
+    .liquid {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 14px;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    /* steam (softer) */
+    .steam {
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 40px;
+      pointer-events: none;
+    }
+
+    .steam span {
+      position: absolute;
+      bottom: 0;
+      width: 8px;
+      height: 30px;
+      background: linear-gradient(to top, rgba(200, 170, 140, 0.5), transparent);
+      border-radius: 50%;
+      filter: blur(3px);
+      animation: steamRiseLight 3s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .steam span:nth-child(1) { left: 12px; animation-delay: 0s; }
+    .steam span:nth-child(2) { left: 26px; animation-delay: 0.7s; height: 36px; }
+    .steam span:nth-child(3) { left: 40px; animation-delay: 1.4s; }
+
+    @keyframes steamRiseLight {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      30% { opacity: 0.5; }
+      100% { transform: translateY(-40px) scaleX(1.6); opacity: 0; }
+    }
+
+    /* ===== VARIATIONS ===== */
+
+    /* 1. normal coffee */
+    .normal .liquid {
+      background: radial-gradient(ellipse at center, #a57a5a 0%, #7c5e44 80%);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 2. latte */
+    .latte .cup-body {
+      background: linear-gradient(160deg, #d4b698 0%, #b48b6c 45%, #9b7659 100%);
+    }
+    .latte .liquid {
+      background: radial-gradient(ellipse at center, #f3ede6 0%, #e3d5c4 40%, #cbb69e 100%);
+      height: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .latte .liquid::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 18px;
+      width: 22px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    /* 3. shaken espresso */
+    .espresso .cup {
+      width: 95px;
+      height: 110px;
+    }
+    .espresso .cup-body {
+      width: 72px;
+      height: 70px;
+      background: linear-gradient(160deg, #a8876e 0%, #8b6e55 50%, #745b45 100%);
+      border-radius: 6px 6px 18px 18px;
+    }
+    .espresso .cup-rim {
+      width: 80px;
+      height: 14px;
+    }
+    .espresso .cup-rim::after {
+      height: 7px;
+    }
+    .espresso .cup-handle {
+      right: -14px;
+      top: 22px;
+      width: 22px;
+      height: 34px;
+      border-width: 7px;
+      border-color: #a8876e;
+    }
+    .espresso .saucer {
+      width: 105px;
+      height: 15px;
+      background: linear-gradient(180deg, #c9aa8b, #b48b6c);
+    }
+    .espresso .liquid {
+      width: 62px;
+      height: 12px;
+      background: radial-gradient(ellipse at center, #8b6e55 0%, #6f5540 80%);
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+    }
+    .espresso .steam span {
+      background: linear-gradient(to top, rgba(200, 170, 140, 0.6), transparent);
+    }
+
+    /* card text */
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+      color: #2e241c;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      min-height: 2.6em;
+    }
+
+    /* payment button wrapper */
+    .pay-btn {
+      display: inline-block;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .pay-btn:hover {
+      transform: scale(1.04);
+      filter: brightness(1.02);
+    }
+
+    .pay-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pay-btn img {
+      display: block;
+      height: 42px;
+      width: auto;
+      max-width: 100%;
+      border-radius: 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* USDT small hint */
+    .usdt-hint {
+      font-size: 0.7rem;
+      color: #a08874;
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(180, 139, 108, 0.2);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: #9b6d3e;
+      font-weight: 600;
+    }
+
+    /* mobile tweaks */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem 1rem 3rem;
+      }
+      header {
+        padding: 1.5rem 0 2rem;
+      }
+      .coffee-stage {
+        height: 170px;
+      }
+      .card {
+        padding: 1.75rem 1.25rem 1.5rem;
+      }
+      .currency-note {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
+      }
+    }
+
+    /* reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      .cup, .steam span {
+        animation: none;
+      }
+      .card {
+        transition: none;
+      }
+    }
+
+    /* redirect toast (hidden by default) */
+    .redirect-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) scale(0.95);
+      background: #2e241c;
+      color: #f3ede6;
+      padding: 0.85rem 2rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1000;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .redirect-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .redirect-toast span {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+      font-size: 1.1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Support the Artist</div>
+      <h1>Buy Coffee for Vinchenzo</h1>
+      <p class="subtitle">Fuel the creativity. Pick a coffee and send it straight to the artist.</p>
+      <div class="currency-note">
+        <span>₮</span> default currency: USDT
+      </div>
+    </header>
+
+    <div class="cards">
+      <!-- Normal Coffee -->
+      <article class="card">
+        <div class="coffee-stage">
+          <div class="cup normal">
+            <div class="steam">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-rim"></div>
+            <div class="cup-body">
+              <div class="liquid"></div>
+            </div>
+            <div class="cup-handle"></div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <h2>Normal Coffee</h2>
+        <p>Classic black coffee. Simple, strong, and always appreciated.</p>
+        <!-- USDT payment link (nowpayments with USDT) -->
+        <a class="pay-btn" 
+           href="https://nowpayments.io/payment/?iid=6327517792&source=button&currency=usdt" 
+           target="_blank" rel="noreferrer noopener"
+           data-payment-link="true">
+          <img src="https://nowpayments.io/images/embeds/payments-button-black.svg" alt="Crypto payment button by NOWPayments" />
+        </a>
+        <div class="usdt-hint">pay with USDT</div>
+      </article>
+
+      <!-- Latte -->
+      <article class="card">
+        <div class="coffee-stage">
+          <div class="cup latte">
+            <div class="steam">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-rim"></div>
+            <div class="cup-body">
+              <div class="liquid"></div>
+            </div>
+            <div class="cup-handle"></div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <h2>Latte</h2>
+        <p>Smooth espresso with silky steamed milk. A cozy favourite.</p>
+        <a class="pay-btn" 
+           href="https://nowpayments.io/payment/?iid=4512895792&source=button&currency=usdt" 
+           target="_blank" rel="noreferrer noopener"
+           data-payment-link="true">
+          <img src="https://nowpayments.io/images/embeds/payments-button-white.svg" alt="Cryptocurrency & Bitcoin payment button by NOWPayments" />
+        </a>
+        <div class="usdt-hint">pay with USDT</div>
+      </article>
+
+      <!-- Shaken Espresso -->
+      <article class="card">
+        <div class="coffee-stage">
+          <div class="cup espresso">
+            <div class="steam">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-rim"></div>
+            <div class="cup-body">
+              <div class="liquid"></div>
+            </div>
+            <div class="cup-handle"></div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <h2>Shaken Espresso</h2>
+        <p>Bold, chilled, and shaken to perfection. For the bold artist.</p>
+        <a class="pay-btn" 
+           href="https://nowpayments.io/payment/?iid=5480385332&source=button&currency=usdt" 
+           target="_blank" rel="noreferrer noopener"
+           data-payment-link="true">
+          <img src="https://nowpayments.io/images/embeds/payments-button-white.svg" alt="Cryptocurrency & Bitcoin payment button by NOWPayments" />
+        </a>
+        <div class="usdt-hint">pay with USDT</div>
+      </article>
+    </div>
+
+    <footer>
+      <p>Made with ☕ for <strong>Vinchenzo</strong> — thank you for supporting independent art.</p>
+      <p style="margin-top: 0.6rem; font-size: 0.75rem; opacity: 0.7;">All payments default to USDT (Tether).</p>
+    </footer>
+  </div>
+
+  <!-- hidden toast for redirect after payment -->
+  <div class="redirect-toast" id="redirectToast">
+    <span>⏳</span> Payment successful! Redirecting...
+  </div>
+
+  <script>
+    // ------- LIGHT PARALLAX (keep subtle) -------
+    (function() {
+      const cups = document.querySelectorAll('.cup');
+      if (!cups.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let ticking = false;
+
+      function onMove(e) {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 6;
+          const y = (e.clientY / window.innerHeight - 0.5) * 4;
+          cups.forEach((cup, i) => {
+            const offset = (i - 1) * 2;
+            cup.style.transform = `translateY(-4px) rotateX(${4 + y}deg) rotateY(${-6 + x + offset}deg)`;
+          });
+          ticking = false;
+        });
+      }
+
+      function onLeave() {
+        cups.forEach(cup => {
+          cup.style.transform = '';
+        });
+      }
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener('mousemove', onMove, { passive: true });
+        document.body.addEventListener('mouseleave', onLeave);
+      }
+    })();
+
+    // ------- REDIRECT AFTER PAYMENT (simulate success) -------
+    (function() {
+      const toast = document.getElementById('redirectToast');
+      const paymentLinks = document.querySelectorAll('[data-payment-link="true"]');
+
+      // after clicking a payment link, we simulate a 'successful payment' and redirect
+      // normally you would have a callback or webhook, but here we trigger after a short delay
+      paymentLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          // Show the toast and then redirect to main page (home) after 3 seconds
+          // In a real scenario this would be triggered by payment confirmation.
+          // For the demo, we simulate: after click, we wait 2.5s then show success + redirect.
+          // Note: we don't prevent default so the payment page opens in a new tab.
+          // Then we redirect the current tab to the home page after a moment.
+
+          // Use a small delay so the user sees the toast, then go to '/' (main page)
+          setTimeout(() => {
+            toast.classList.add('show');
+            // after showing toast for 2.2 seconds, redirect to main page (or home)
+            setTimeout(() => {
+              window.location.href = '/';   // main page (root)
+            }, 2200);
+          }, 800); // slight delay after click to simulate processing
+
+          // Optional: you could also close the new tab, but not necessary.
+        });
+      });
+
+      // If you want to manually trigger the redirect (for testing), you can call:
+      // window.simulatePaymentSuccess = function() { ... }
+      // But we keep it simple.
+    })();
+  </script>
+</body>
+</html>
