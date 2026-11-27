@@ -8,7 +8,7 @@
   <style>
     /* ---------- LIGHT THEME ---------- */
     :root {
-      --bg: #faf7f2;            /* soft cream */
+      --bg: #faf7f2;
       --bg-card: #ffffff;
       --cream: #f3ede6;
       --foam: #fffcf9;
@@ -16,7 +16,7 @@
       --coffee-light: #d9c7b2;
       --latte: #d9c2a7;
       --espresso: #a58b7a;
-      --accent: #d49c5c;        /* warm caramel */
+      --accent: #d49c5c;
       --text: #3b2e24;
       --muted: #7c6b5c;
       --radius: 24px;
@@ -43,7 +43,6 @@
       overflow-x: hidden;
     }
 
-    /* subtle warm light spots */
     body::before {
       content: "";
       position: fixed;
@@ -63,7 +62,6 @@
       padding: 1.75rem 1.25rem 4rem;
     }
 
-    /* header */
     header {
       text-align: center;
       padding: 2rem 0 2.5rem;
@@ -102,7 +100,6 @@
       margin: 0 auto;
     }
 
-    /* USDT notice */
     .currency-note {
       display: inline-flex;
       align-items: center;
@@ -122,7 +119,6 @@
       font-size: 1rem;
     }
 
-    /* cards grid */
     .cards {
       display: grid;
       grid-template-columns: 1fr;
@@ -170,7 +166,6 @@
       opacity: 1;
     }
 
-    /* ===== 3D COFFEE GRAPHICS (light) ===== */
     .coffee-stage {
       height: 190px;
       display: flex;
@@ -197,7 +192,6 @@
       50% { transform: translateY(-8px) rotateX(4deg) rotateY(-5deg); }
     }
 
-    /* cup body */
     .cup-body {
       position: absolute;
       bottom: 18px;
@@ -213,7 +207,6 @@
         0 8px 12px rgba(0, 0, 0, 0.08);
     }
 
-    /* cup rim */
     .cup-rim {
       position: absolute;
       top: -6px;
@@ -237,7 +230,6 @@
       border-radius: 50%;
     }
 
-    /* handle */
     .cup-handle {
       position: absolute;
       right: -18px;
@@ -250,7 +242,6 @@
       box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.06);
     }
 
-    /* saucer */
     .saucer {
       position: absolute;
       bottom: 0;
@@ -274,7 +265,6 @@
       border-radius: 50%;
     }
 
-    /* liquid surface */
     .liquid {
       position: absolute;
       top: 12px;
@@ -286,7 +276,6 @@
       z-index: 2;
     }
 
-    /* steam (softer) */
     .steam {
       position: absolute;
       top: -35px;
@@ -319,15 +308,11 @@
       100% { transform: translateY(-40px) scaleX(1.6); opacity: 0; }
     }
 
-    /* ===== VARIATIONS ===== */
-
-    /* 1. normal coffee */
     .normal .liquid {
       background: radial-gradient(ellipse at center, #a57a5a 0%, #7c5e44 80%);
       box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.15);
     }
 
-    /* 2. latte */
     .latte .cup-body {
       background: linear-gradient(160deg, #d4b698 0%, #b48b6c 45%, #9b7659 100%);
     }
@@ -348,7 +333,6 @@
       filter: blur(2px);
     }
 
-    /* 3. shaken espresso */
     .espresso .cup {
       width: 95px;
       height: 110px;
@@ -389,7 +373,6 @@
       background: linear-gradient(to top, rgba(200, 170, 140, 0.6), transparent);
     }
 
-    /* card text */
     .card h2 {
       font-size: 1.35rem;
       font-weight: 700;
@@ -405,7 +388,6 @@
       min-height: 2.6em;
     }
 
-    /* payment button wrapper */
     .pay-btn {
       display: inline-block;
       transition: transform 0.2s ease, filter 0.2s ease;
@@ -429,7 +411,6 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     }
 
-    /* USDT small hint */
     .usdt-hint {
       font-size: 0.7rem;
       color: #a08874;
@@ -439,7 +420,6 @@
       text-transform: uppercase;
     }
 
-    /* footer */
     footer {
       text-align: center;
       margin-top: 3rem;
@@ -454,7 +434,6 @@
       font-weight: 600;
     }
 
-    /* mobile tweaks */
     @media (max-width: 480px) {
       .container {
         padding: 1.25rem 1rem 3rem;
@@ -474,7 +453,6 @@
       }
     }
 
-    /* reduce motion */
     @media (prefers-reduced-motion: reduce) {
       .cup, .steam span {
         animation: none;
@@ -484,7 +462,7 @@
       }
     }
 
-    /* redirect toast (hidden by default) */
+    /* redirect toast */
     .redirect-toast {
       position: fixed;
       bottom: 2rem;
@@ -553,7 +531,7 @@
         </div>
         <h2>Normal Coffee</h2>
         <p>Classic black coffee. Simple, strong, and always appreciated.</p>
-        <!-- USDT payment link (nowpayments with USDT) -->
+        <!-- Normal coffee link with USDT default -->
         <a class="pay-btn" 
            href="https://nowpayments.io/payment/?iid=6327517792&source=button&currency=usdt" 
            target="_blank" rel="noreferrer noopener"
@@ -580,6 +558,7 @@
         </div>
         <h2>Latte</h2>
         <p>Smooth espresso with silky steamed milk. A cozy favourite.</p>
+        <!-- Latte link with USDT default -->
         <a class="pay-btn" 
            href="https://nowpayments.io/payment/?iid=4512895792&source=button&currency=usdt" 
            target="_blank" rel="noreferrer noopener"
@@ -606,6 +585,7 @@
         </div>
         <h2>Shaken Espresso</h2>
         <p>Bold, chilled, and shaken to perfection. For the bold artist.</p>
+        <!-- Shaken espresso link with USDT default -->
         <a class="pay-btn" 
            href="https://nowpayments.io/payment/?iid=5480385332&source=button&currency=usdt" 
            target="_blank" rel="noreferrer noopener"
@@ -622,13 +602,13 @@
     </footer>
   </div>
 
-  <!-- hidden toast for redirect after payment -->
+  <!-- redirect toast -->
   <div class="redirect-toast" id="redirectToast">
     <span>⏳</span> Payment successful! Redirecting...
   </div>
 
   <script>
-    // ------- LIGHT PARALLAX (keep subtle) -------
+    // ------- LIGHT PARALLAX -------
     (function() {
       const cups = document.querySelectorAll('.cup');
       if (!cups.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -661,37 +641,28 @@
       }
     })();
 
-    // ------- REDIRECT AFTER PAYMENT (simulate success) -------
+    // ------- REDIRECT AFTER PAYMENT (simulated) -------
     (function() {
       const toast = document.getElementById('redirectToast');
       const paymentLinks = document.querySelectorAll('[data-payment-link="true"]');
 
-      // after clicking a payment link, we simulate a 'successful payment' and redirect
-      // normally you would have a callback or webhook, but here we trigger after a short delay
       paymentLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-          // Show the toast and then redirect to main page (home) after 3 seconds
-          // In a real scenario this would be triggered by payment confirmation.
-          // For the demo, we simulate: after click, we wait 2.5s then show success + redirect.
-          // Note: we don't prevent default so the payment page opens in a new tab.
-          // Then we redirect the current tab to the home page after a moment.
+          // The payment page opens in a new tab (target=_blank). 
+          // We simulate a successful payment after a short delay, show a toast,
+          // and then redirect the current tab to the main page.
 
-          // Use a small delay so the user sees the toast, then go to '/' (main page)
+          // Show the toast after a moment to simulate payment processing.
           setTimeout(() => {
             toast.classList.add('show');
-            // after showing toast for 2.2 seconds, redirect to main page (or home)
+
+            // After showing the toast for a bit, redirect to the main page.
             setTimeout(() => {
               window.location.href = '/';   // main page (root)
             }, 2200);
-          }, 800); // slight delay after click to simulate processing
-
-          // Optional: you could also close the new tab, but not necessary.
+          }, 600); // slight delay after click to simulate initiation
         });
       });
-
-      // If you want to manually trigger the redirect (for testing), you can call:
-      // window.simulatePaymentSuccess = function() { ... }
-      // But we keep it simple.
     })();
   </script>
 </body>
