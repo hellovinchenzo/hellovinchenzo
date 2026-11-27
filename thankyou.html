@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Vinchenzo · Thank you</title>
+  <style>
+    /* reset & base – light, airy theme, matching the coffee app */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #fdf5e9, #e8dccc);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* main card – creamy glassy, light */
+    .thankyou-card {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(255, 250, 240, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(120, 90, 60, 0.3), 0 0 0 1px rgba(255, 235, 200, 0.9) inset;
+      padding: 2.2rem 1.5rem 2.4rem 1.5rem;
+      border: 1px solid rgba(255, 225, 180, 0.7);
+      transition: all 0.2s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* artist header – consistent with coffee app */
+    .artist-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 1.2rem;
+      padding: 0 0.5rem;
+    }
+
+    .artist-name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #7a5a3a, #b88a5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 8px rgba(200, 160, 110, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .artist-name span {
+      font-size: 2rem;
+      filter: drop-shadow(0 6px 8px rgba(190, 150, 100, 0.35));
+    }
+
+    /* big thank you icon */
+    .thankyou-icon {
+      font-size: 4rem;
+      line-height: 1;
+      margin: 0.6rem 0 0.8rem 0;
+      animation: float3d 3.2s infinite ease-in-out;
+      filter: drop-shadow(0 12px 12px rgba(150, 110, 70, 0.4));
+      display: inline-block;
+    }
+
+    /* main heading */
+    .thankyou-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #7a5a3a, #b88a5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 12px rgba(200, 160, 110, 0.3);
+      margin-bottom: 0.6rem;
+    }
+
+    /* subtitle */
+    .thankyou-subtitle {
+      font-size: 1.1rem;
+      color: #6d553c;
+      font-weight: 400;
+      line-height: 1.5;
+      max-width: 450px;
+      margin: 0 auto 1.2rem auto;
+    }
+
+    .thankyou-subtitle strong {
+      color: #4f3a28;
+      font-weight: 700;
+    }
+
+    /* sticker highlight box */
+    .sticker-highlight {
+      background: linear-gradient(105deg, #fff5e6, #faead5);
+      border-radius: 60px;
+      padding: 1.2rem 1.5rem;
+      margin: 1rem 0 1.6rem 0;
+      border: 1px solid rgba(220, 180, 130, 0.7);
+      box-shadow: 0 6px 14px -6px rgba(160, 120, 70, 0.25), 0 1px 0 0 #fff8ee inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .sticker-highlight .sticker-icon {
+      font-size: 2.4rem;
+      line-height: 1;
+      animation: float3d 2.8s infinite ease-in-out;
+      filter: drop-shadow(0 8px 10px rgba(180, 130, 80, 0.4));
+      display: inline-block;
+    }
+
+    .sticker-highlight .sticker-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4f3a28;
+      line-height: 1.4;
+    }
+
+    .sticker-highlight .sticker-text strong {
+      background: linear-gradient(145deg, #b47d44, #8a5e32);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .sticker-highlight .sticker-note {
+      font-size: 0.85rem;
+      color: #7e6144;
+      background: rgba(255, 245, 230, 0.9);
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      border: 1px solid rgba(210, 170, 120, 0.4);
+      display: inline-block;
+    }
+
+    /* support message */
+    .support-message {
+      font-size: 1rem;
+      color: #6d553c;
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+      max-width: 450px;
+    }
+
+    .support-message span {
+      font-size: 1.1rem;
+      margin-right: 0.2rem;
+    }
+
+    /* back button */
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(145deg, #b47d44, #8a5e32);
+      color: #fff8ee;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      border: none;
+      box-shadow: 0 12px 22px -8px rgba(140, 100, 60, 0.5), 0 2px 0 0 #dbbd9a inset;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      -webkit-tap-highlight-color: transparent;
+      margin-top: 0.5rem;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px -10px rgba(140, 100, 60, 0.6), 0 2px 0 0 #dbbd9a inset;
+      background: linear-gradient(145deg, #c28a52, #9a6b3c);
+    }
+
+    .back-button:active {
+      transform: translateY(1px);
+      box-shadow: 0 8px 14px -6px rgba(140, 100, 60, 0.5), 0 2px 0 0 #dbbd9a inset;
+    }
+
+    .back-button span {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    /* 3d floating animation – reused from coffee app */
+    @keyframes float3d {
+      0% {
+        transform: translateY(0px) rotateY(0deg) rotateX(0deg);
+        filter: drop-shadow(0 8px 8px rgba(150, 110, 70, 0.3));
+      }
+      50% {
+        transform: translateY(-7px) rotateY(6deg) rotateX(4deg);
+        filter: drop-shadow(0 14px 12px rgba(130, 90, 50, 0.35));
+      }
+      100% {
+        transform: translateY(0px) rotateY(0deg) rotateX(0deg);
+        filter: drop-shadow(0 8px 8px rgba(150, 110, 70, 0.3));
+      }
+    }
+
+    /* responsiveness: small screens */
+    @media (max-width: 440px) {
+      .thankyou-card {
+        padding: 1.6rem 1rem 1.8rem 1rem;
+        border-radius: 2.5rem;
+      }
+
+      .artist-name {
+        font-size: 1.5rem;
+      }
+      .artist-name span {
+        font-size: 1.7rem;
+      }
+
+      .thankyou-icon {
+        font-size: 3.2rem;
+      }
+
+      .thankyou-title {
+        font-size: 1.8rem;
+      }
+
+      .thankyou-subtitle {
+        font-size: 0.95rem;
+      }
+
+      .sticker-highlight {
+        padding: 1rem 1rem;
+      }
+
+      .sticker-highlight .sticker-icon {
+        font-size: 2rem;
+      }
+
+      .sticker-highlight .sticker-text {
+        font-size: 0.9rem;
+      }
+
+      .sticker-highlight .sticker-note {
+        font-size: 0.75rem;
+      }
+
+      .support-message {
+        font-size: 0.9rem;
+      }
+
+      .back-button {
+        font-size: 1rem;
+        padding: 0.8rem 1.6rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .thankyou-title {
+        font-size: 1.5rem;
+      }
+
+      .thankyou-icon {
+        font-size: 2.8rem;
+      }
+
+      .sticker-highlight .sticker-text {
+        font-size: 0.8rem;
+      }
+
+      .back-button {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.4rem;
+      }
+    }
+
+    /* clean links */
+    a {
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- thank you card – same light theme as coffee app -->
+  <div class="thankyou-card">
+
+    <!-- artist vinchenzo branding -->
+    <div class="artist-header">
+      <div class="artist-name">
+        <span>☕</span> Vinchenzo
+      </div>
+    </div>
+
+    <!-- big thank you icon with 3d float -->
+    <div class="thankyou-icon">🙏</div>
+
+    <!-- main thank you message -->
+    <h1 class="thankyou-title">Thank you!</h1>
+
+    <p class="thankyou-subtitle">
+      Your coffee order is confirmed and your <strong>limited edition artist sticker</strong> is on its way.
+    </p>
+
+    <!-- sticker highlight box -->
+    <div class="sticker-highlight">
+      <div class="sticker-icon">🎨</div>
+      <div class="sticker-text">
+        <strong>Collect them all</strong> – each sticker is hand‑drawn by Vinchenzo
+      </div>
+      <div class="sticker-note">
+        ✨ Limited edition series
+      </div>
+    </div>
+
+    <!-- support message -->
+    <p class="support-message">
+      <span>☕</span> Thank you for your support – we enjoy many coffees together.
+    </p>
+
+    <!-- back to coffee menu button -->
+    <a href="index.html" class="back-button">
+      <span>←</span> Back to coffee
+    </a>
+
+  </div>
+
+</body>
+</html>
