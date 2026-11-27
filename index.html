@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Buy a coffee for Vinchenzo, the artist. Support creativity with Normal Coffee, Latte or Shaken Espresso." />
+  <title>Coffee for Vinchenzo • Support the Artist</title>
+  <style>
+    :root {
+      --bg: #1a120b;
+      --bg-card: #2a1d14;
+      --cream: #f5e6d3;
+      --foam: #fff8f0;
+      --coffee: #4a2c1a;
+      --coffee-dark: #2e1a0f;
+      --latte: #c4a484;
+      --espresso: #3d2314;
+      --accent: #e8b86d;
+      --text: #f5e6d3;
+      --muted: #b8a089;
+      --radius: 20px;
+      --shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(232,184,109,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(196,164,132,0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 2.5rem 0 3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(232,184,109,0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(232,184,109,0.25);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Cards grid */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(245,230,211,0.06);
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    /* ===== 3D COFFEE GRAPHICS (pure CSS) ===== */
+    .coffee-stage {
+      height: 200px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 800px;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    /* Shared cup base */
+    .cup {
+      position: relative;
+      width: 110px;
+      height: 120px;
+      transform-style: preserve-3d;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .card:nth-child(2) .cup { animation-delay: -1.3s; }
+    .card:nth-child(3) .cup { animation-delay: -2.6s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotateX(8deg) rotateY(-12deg); }
+      50% { transform: translateY(-12px) rotateX(5deg) rotateY(-8deg); }
+    }
+
+    /* Cup body */
+    .cup-body {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 85px;
+      background: linear-gradient(160deg, #6b4423 0%, #3d2314 40%, #2a180f 100%);
+      border-radius: 8px 8px 22px 22px;
+      box-shadow: 
+        inset -12px 0 20px rgba(0,0,0,0.35),
+        inset 8px 0 15px rgba(255,255,255,0.08),
+        0 15px 25px rgba(0,0,0,0.4);
+    }
+
+    /* Cup rim */
+    .cup-rim {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 98px;
+      height: 16px;
+      background: linear-gradient(90deg, #5a3a22, #8b5e3c, #5a3a22);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .cup-rim::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      right: 4px;
+      height: 8px;
+      background: linear-gradient(90deg, #3d2314, #2a180f, #3d2314);
+      border-radius: 50%;
+    }
+
+    /* Handle */
+    .cup-handle {
+      position: absolute;
+      right: -18px;
+      top: 28px;
+      width: 28px;
+      height: 42px;
+      border: 9px solid #5a3a22;
+      border-left: none;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 3px 3px 8px rgba(0,0,0,0.25);
+    }
+
+    /* Saucer */
+    .saucer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 18px;
+      background: linear-gradient(180deg, #5a3a22, #3d2314);
+      border-radius: 50%;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.35);
+    }
+
+    .saucer::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 6px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 50%;
+    }
+
+    /* Liquid surface */
+    .liquid {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 14px;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    /* Steam */
+    .steam {
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 40px;
+      pointer-events: none;
+    }
+
+    .steam span {
+      position: absolute;
+      bottom: 0;
+      width: 8px;
+      height: 30px;
+      background: linear-gradient(to top, rgba(255,255,255,0.25), transparent);
+      border-radius: 50%;
+      filter: blur(3px);
+      animation: steamRise 2.8s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .steam span:nth-child(1) { left: 12px; animation-delay: 0s; }
+    .steam span:nth-child(2) { left: 26px; animation-delay: 0.6s; height: 36px; }
+    .steam span:nth-child(3) { left: 40px; animation-delay: 1.2s; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      30% { opacity: 0.6; }
+      100% { transform: translateY(-40px) scaleX(1.8); opacity: 0; }
+    }
+
+    /* ===== VARIATIONS ===== */
+
+    /* 1. Normal Coffee – classic dark */
+    .normal .liquid {
+      background: radial-gradient(ellipse at center, #5c3a22 0%, #3d2314 70%);
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
+    }
+
+    /* 2. Latte – creamy foam top */
+    .latte .cup-body {
+      background: linear-gradient(160deg, #7a5230 0%, #4a2e1a 45%, #2e1a0f 100%);
+    }
+    .latte .liquid {
+      background: radial-gradient(ellipse at center, #f5e6d3 0%, #e8d4b8 40%, #c4a484 100%);
+      height: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .latte .liquid::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 18px;
+      width: 22px;
+      height: 10px;
+      background: rgba(255,255,255,0.45);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    /* 3. Shaken Espresso – smaller, darker, more intense */
+    .espresso .cup {
+      width: 95px;
+      height: 110px;
+    }
+    .espresso .cup-body {
+      width: 72px;
+      height: 70px;
+      background: linear-gradient(160deg, #3d2314 0%, #1f110a 50%, #120a06 100%);
+      border-radius: 6px 6px 18px 18px;
+    }
+    .espresso .cup-rim {
+      width: 80px;
+      height: 14px;
+    }
+    .espresso .cup-rim::after {
+      height: 7px;
+    }
+    .espresso .cup-handle {
+      right: -14px;
+      top: 22px;
+      width: 22px;
+      height: 34px;
+      border-width: 7px;
+    }
+    .espresso .saucer {
+      width: 105px;
+      height: 15px;
+    }
+    .espresso .liquid {
+      width: 62px;
+      height: 12px;
+      background: radial-gradient(ellipse at center, #2a180f 0%, #120a06 80%);
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+    }
+    .espresso .steam span {
+      background: linear-gradient(to top, rgba(255,255,255,0.35), transparent);
+    }
+
+    /* Card text */
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      min-height: 2.6em;
+    }
+
+    /* Payment button wrapper */
+    .pay-btn {
+      display: inline-block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .pay-btn:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .pay-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pay-btn img {
+      display: block;
+      height: 42px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(245,230,211,0.08);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem 1rem 3rem;
+      }
+      header {
+        padding: 1.75rem 0 2.25rem;
+      }
+      .coffee-stage {
+        height: 180px;
+      }
+      .card {
+        padding: 1.75rem 1.25rem 1.5rem;
+      }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      .cup, .steam span {
+        animation: none;
+      }
+      .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Support the Artist</div>
+      <h1>Buy Coffee for Vinchenzo</h1>
+      <p class="subtitle">Fuel the creativity. Pick a coffee and send it straight to the artist.</p>
+    </header>
+
+    <div class="cards">
+      <!-- Normal Coffee -->
+      <article class="card">
+        <div class="coffee-stage">
+          <div class="cup normal">
+            <div class="steam">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-rim"></div>
+            <div class="cup-body">
+              <div class="liquid"></div>
+            </div>
+            <div class="cup-handle"></div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <h2>Normal Coffee</h2>
+        <p>Classic black coffee. Simple, strong, and always appreciated.</p>
+        <a class="pay-btn" href="https://nowpayments.io/payment/?iid=6327517792&source=button" target="_blank" rel="noreferrer noopener">
+          <img src="https://nowpayments.io/images/embeds/payments-button-black.svg" alt="Crypto payment button by NOWPayments" />
+        </a>
+      </article>
+
+      <!-- Latte -->
+      <article class="card">
+        <div class="coffee-stage">
+          <div class="cup latte">
+            <div class="steam">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-rim"></div>
+            <div class="cup-body">
+              <div class="liquid"></div>
+            </div>
+            <div class="cup-handle"></div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <h2>Latte</h2>
+        <p>Smooth espresso with silky steamed milk. A cozy favourite.</p>
+        <a class="pay-btn" href="https://nowpayments.io/payment/?iid=4512895792&source=button" target="_blank" rel="noreferrer noopener">
+          <img src="https://nowpayments.io/images/embeds/payments-button-white.svg" alt="Cryptocurrency & Bitcoin payment button by NOWPayments" />
+        </a>
+      </article>
+
+      <!-- Shaken Espresso -->
+      <article class="card">
+        <div class="coffee-stage">
+          <div class="cup espresso">
+            <div class="steam">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cup-rim"></div>
+            <div class="cup-body">
+              <div class="liquid"></div>
+            </div>
+            <div class="cup-handle"></div>
+            <div class="saucer"></div>
+          </div>
+        </div>
+        <h2>Shaken Espresso</h2>
+        <p>Bold, chilled, and shaken to perfection. For the bold artist.</p>
+        <a class="pay-btn" href="https://nowpayments.io/payment/?iid=5480385332&source=button" target="_blank" rel="noreferrer noopener">
+          <img src="https://nowpayments.io/images/embeds/payments-button-white.svg" alt="Cryptocurrency & Bitcoin payment button by NOWPayments" />
+        </a>
+      </article>
+    </div>
+
+    <footer>
+      <p>Made with ☕ for <strong>Vinchenzo</strong> — thank you for supporting independent art.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Lightweight interaction: subtle parallax on the cups for devices that support it
+    (function () {
+      const cups = document.querySelectorAll('.cup');
+      if (!cups.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let ticking = false;
+
+      function onMove(e) {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 12;
+          const y = (e.clientY / window.innerHeight - 0.5) * 8;
+          cups.forEach((cup, i) => {
+            const offset = (i - 1) * 4;
+            cup.style.transform = `translateY(-6px) rotateX(${6 + y}deg) rotateY(${-10 + x + offset}deg)`;
+          });
+          ticking = false;
+        });
+      }
+
+      function onLeave() {
+        cups.forEach(cup => {
+          cup.style.transform = '';
+        });
+      }
+
+      // Only enable on larger screens / pointer devices
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener('mousemove', onMove, { passive: true });
+        document.body.addEventListener('mouseleave', onLeave);
+      }
+    })();
+  </script>
+</body>
+</html>
