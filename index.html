@@ -77,7 +77,7 @@
       white-space: nowrap;
     }
 
-    /* --- NEW: sticker promo banner --- */
+    /* --- sticker promo banner (now clickable) --- */
     .sticker-banner {
       background: linear-gradient(105deg, #fff5e6, #faead5);
       border-radius: 60px;
@@ -92,6 +92,17 @@
       gap: 0.4rem;
       position: relative;
       backdrop-filter: blur(2px);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .sticker-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -8px rgba(160, 120, 70, 0.4), 0 1px 0 0 #fff8ee inset;
+    }
+
+    .sticker-banner:active {
+      transform: translateY(0px);
     }
 
     .sticker-banner .sticker-icon {
@@ -133,6 +144,15 @@
     .sticker-banner .sticker-sub span {
       font-size: 1rem;
       margin-right: 0.3rem;
+    }
+
+    /* subtle "click to view" hint */
+    .sticker-banner .click-hint {
+      font-size: 0.7rem;
+      color: #a0876b;
+      margin-top: 0.2rem;
+      letter-spacing: 0.3px;
+      font-weight: 500;
     }
 
     /* 3d floating icons animation – same playful motion */
@@ -243,7 +263,188 @@
       filter: drop-shadow(0 1px 2px rgba(80, 50, 20, 0.2));
     }
 
-    /* responsiveness: small screens */
+    /* ========== MODAL STYLES ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 12, 0.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: rgba(255, 250, 240, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem 1.5rem 1.8rem 1.5rem;
+      border: 1px solid rgba(255, 225, 180, 0.9);
+      box-shadow: 0 40px 70px -20px rgba(80, 50, 20, 0.6), 0 0 0 1px rgba(255, 245, 230, 0.8) inset;
+      position: relative;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+      scrollbar-width: thin;
+      scrollbar-color: #dbbd9a #f5eee5;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-content::-webkit-scrollbar-track {
+      background: #f5eee5;
+      border-radius: 10px;
+    }
+    .modal-content::-webkit-scrollbar-thumb {
+      background: #dbbd9a;
+      border-radius: 10px;
+    }
+
+    /* close button */
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: rgba(240, 225, 205, 0.9);
+      border: 1px solid rgba(210, 170, 120, 0.6);
+      border-radius: 50%;
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 1.2rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #6d553c;
+      transition: background 0.15s;
+      z-index: 10;
+      margin-left: auto;
+      margin-bottom: 0.2rem;
+      font-weight: 400;
+    }
+
+    .modal-close:hover {
+      background: rgba(230, 210, 185, 1);
+      color: #3e2e1e;
+    }
+
+    .modal-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      text-align: center;
+      background: linear-gradient(135deg, #7a5a3a, #b88a5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.2rem;
+      letter-spacing: -0.3px;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #7e6144;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .modal-subtitle span {
+      font-weight: 600;
+      color: #4f3a28;
+    }
+
+    /* sticker grid */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sticker-item {
+      background: rgba(255, 248, 238, 0.9);
+      border-radius: 1.2rem;
+      padding: 0.7rem 0.3rem 0.6rem 0.3rem;
+      border: 1px solid rgba(220, 185, 140, 0.5);
+      box-shadow: 0 4px 8px -4px rgba(140, 100, 60, 0.2), 0 1px 0 0 #fff8ee inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      aspect-ratio: 1 / 1;
+      cursor: default;
+      overflow: hidden;
+    }
+
+    .sticker-item:hover {
+      background: rgba(255, 252, 245, 1);
+      border-color: rgba(200, 160, 110, 0.8);
+      box-shadow: 0 8px 14px -6px rgba(140, 100, 60, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .sticker-char {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.6rem;
+      line-height: 1.15;
+      white-space: pre;
+      text-align: center;
+      color: #4f3a28;
+      text-shadow: 0 1px 2px rgba(255, 240, 220, 0.6);
+      letter-spacing: -0.5px;
+      font-weight: 700;
+    }
+
+    /* small screens: 3 columns */
+    @media (max-width: 480px) {
+      .sticker-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+      }
+      .sticker-char {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .sticker-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+      .sticker-char {
+        font-size: 1.1rem;
+      }
+      .modal-content {
+        padding: 1.5rem 1rem 1.5rem 1rem;
+        border-radius: 2rem;
+      }
+      .modal-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* responsiveness: small screens (coffee app) */
     @media (max-width: 440px) {
       .coffee-app {
         padding: 1.2rem 0.8rem 1.5rem 0.8rem;
@@ -350,8 +551,8 @@
       <div class="artist-tagline">3D coffee art</div>
     </div>
 
-    <!-- NEW: sticker promo banner – all coffees include an artist sticker -->
-    <div class="sticker-banner">
+    <!-- sticker promo banner – now clickable, opens modal -->
+    <div class="sticker-banner" id="openModalBtn" role="button" tabindex="0" aria-label="View sticker collection">
       <div class="sticker-icon">🎨</div>
       <div class="sticker-main">
         <strong>Limited edition artist sticker</strong> with every coffee
@@ -359,9 +560,7 @@
       <div class="sticker-sub">
         <span>✨</span> collect them all – hand‑drawn by Vinchenzo
       </div>
-      <div class="sticker-sub" style="background: transparent; border: none; margin-top: 0.2rem; font-size: 0.8rem; color: #7e6144;">
-        Thank you for your support – we enjoy many coffees together ☕
-      </div>
+      <div class="click-hint">👆 tap to view the 20‑sticker collection</div>
     </div>
 
     <!-- coffee menu -->
@@ -417,10 +616,87 @@
 
     </div>
 
-    <!-- the thank you note has been removed; all requests fulfilled -->
-
   </div>
 
-  <!-- all icons are text‑based 3D animated, no external images except nowpayments buttons (required) -->
+  <!-- ========== STICKER COLLECTION MODAL ========== -->
+  <div class="modal-overlay" id="stickerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close sticker collection">✕</button>
+      <h2 class="modal-title" id="modalTitle">Sticker Collection</h2>
+      <p class="modal-subtitle"><span>20 limited edition</span> · hand‑drawn by Vinchenzo</p>
+
+      <div class="sticker-grid">
+        <!-- 20 keyboard-character stickers -->
+        <div class="sticker-item"><div class="sticker-char">☻</div></div>
+        <div class="sticker-item"><div class="sticker-char">/▌</div></div>
+        <div class="sticker-item"><div class="sticker-char">/ \</div></div>
+        <div class="sticker-item"><div class="sticker-char">(•_•)</div></div>
+        <div class="sticker-item"><div class="sticker-char">( •_•)&gt;⌐■-■</div></div>
+        <div class="sticker-item"><div class="sticker-char">¯\_(ツ)_/¯</div></div>
+        <div class="sticker-item"><div class="sticker-char">(╯°□°）╯︵ ┻━┻</div></div>
+        <div class="sticker-item"><div class="sticker-char">┬─┬ノ( º _ ºノ)</div></div>
+        <div class="sticker-item"><div class="sticker-char">( ͡° ͜ʖ ͡°)</div></div>
+        <div class="sticker-item"><div class="sticker-char">ʕ•ᴥ•ʔ</div></div>
+        <div class="sticker-item"><div class="sticker-char">(◕‿◕✿)</div></div>
+        <div class="sticker-item"><div class="sticker-char">(｡•́︿•̀｡)</div></div>
+        <div class="sticker-item"><div class="sticker-char">(☞ﾟヮﾟ)☞</div></div>
+        <div class="sticker-item"><div class="sticker-char">☜(ﾟヮﾟ☜)</div></div>
+        <div class="sticker-item"><div class="sticker-char">(•̀ᴗ•́)و</div></div>
+        <div class="sticker-item"><div class="sticker-char">ᕕ( ᐛ )ᕗ</div></div>
+        <div class="sticker-item"><div class="sticker-char">(•_•) ( •_•)&gt;⌐■-■ (⌐■_■)</div></div>
+        <div class="sticker-item"><div class="sticker-char">♪♪♪</div></div>
+        <div class="sticker-item"><div class="sticker-char">♫ヽ(゜∇゜ヽ)</div></div>
+        <div class="sticker-item"><div class="sticker-char">(っ◔◡◔)っ ♥</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript: modal open/close -->
+  <script>
+    (function() {
+      const modal = document.getElementById('stickerModal');
+      const openBtn = document.getElementById('openModalBtn');
+      const closeBtn = document.getElementById('closeModalBtn');
+
+      function openModal() {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // prevent background scrolling
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      // open on banner click
+      openBtn.addEventListener('click', openModal);
+
+      // also allow keyboard activation (Enter/Space) on the banner
+      openBtn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      // close on close button
+      closeBtn.addEventListener('click', closeModal);
+
+      // close when clicking the overlay background (not the content)
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
