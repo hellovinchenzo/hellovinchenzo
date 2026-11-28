@@ -422,7 +422,7 @@
       color: #4f3a28;
     }
 
-    /* sticker grid */
+    /* ========== STICKER GRID – CODE-STYLE COPYABLE BLOCKS ========== */
     .sticker-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -431,38 +431,75 @@
     }
 
     .sticker-item {
-      background: rgba(255, 248, 238, 0.9);
-      border-radius: 1.2rem;
-      padding: 0.7rem 0.3rem 0.6rem 0.3rem;
-      border: 1px solid rgba(220, 185, 140, 0.5);
-      box-shadow: 0 4px 8px -4px rgba(140, 100, 60, 0.2), 0 1px 0 0 #fff8ee inset;
+      background: #1e1a16;
+      border-radius: 0.8rem;
+      padding: 0.7rem 0.6rem;
+      border: 1px solid rgba(220, 185, 140, 0.35);
+      box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.3), 0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       transition: all 0.15s;
-      aspect-ratio: 1 / 1;
-      cursor: default;
+      cursor: text;
       overflow: hidden;
+      position: relative;
     }
 
     .sticker-item:hover {
-      background: rgba(255, 252, 245, 1);
-      border-color: rgba(200, 160, 110, 0.8);
-      box-shadow: 0 8px 14px -6px rgba(140, 100, 60, 0.3);
+      border-color: rgba(210, 160, 100, 0.7);
+      box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.4);
       transform: translateY(-2px);
     }
 
+    /* copy button in top-right corner */
+    .sticker-item .copy-btn {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      background: rgba(255, 235, 200, 0.15);
+      border: 1px solid rgba(255, 235, 200, 0.25);
+      border-radius: 0.35rem;
+      color: #c9b18c;
+      font-size: 0.55rem;
+      padding: 0.15rem 0.3rem;
+      cursor: pointer;
+      font-family: 'Courier New', Courier, monospace;
+      letter-spacing: 0.3px;
+      transition: background 0.15s, color 0.15s;
+      z-index: 2;
+      line-height: 1.4;
+    }
+
+    .sticker-item .copy-btn:hover {
+      background: rgba(255, 235, 200, 0.3);
+      color: #fff3e0;
+    }
+
+    .sticker-item .copy-btn.copied {
+      background: rgba(120, 200, 120, 0.3);
+      border-color: rgba(120, 200, 120, 0.5);
+      color: #b8f0b8;
+    }
+
+    /* the code pre block */
     .sticker-char {
       font-family: 'Courier New', Courier, monospace;
-      font-size: 0.85rem;
-      line-height: 1.25;
+      font-size: 0.72rem;
+      line-height: 1.3;
       white-space: pre;
-      text-align: center;
-      color: #4f3a28;
-      text-shadow: 0 1px 2px rgba(255, 240, 220, 0.6);
-      letter-spacing: -0.5px;
-      font-weight: 700;
+      text-align: left;
+      color: #e8d9c0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0;
+      font-weight: 400;
+      width: 100%;
+      margin-top: 0.3rem;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
     /* small screens: 3 columns */
@@ -472,7 +509,11 @@
         gap: 0.6rem;
       }
       .sticker-char {
-        font-size: 0.75rem;
+        font-size: 0.62rem;
+      }
+      .sticker-item .copy-btn {
+        font-size: 0.5rem;
+        padding: 0.1rem 0.25rem;
       }
     }
 
@@ -482,7 +523,7 @@
         gap: 0.5rem;
       }
       .sticker-char {
-        font-size: 0.65rem;
+        font-size: 0.55rem;
       }
       .modal-content {
         padding: 1.5rem 1rem 1.5rem 1rem;
@@ -490,6 +531,9 @@
       }
       .modal-title {
         font-size: 1.4rem;
+      }
+      .sticker-item {
+        padding: 0.5rem 0.4rem;
       }
     }
 
@@ -627,7 +671,9 @@
     <!-- ========== MOVEMENT STORY SECTION ========== -->
     <div class="movement-story">
       <h2>We are a movement</h2>
-      <p>
+      <p> ☻/
+          /▌ Thank you for your support!
+          / \
         <strong>Vinchenzo</strong> is not a brand — it's a <span class="highlight">roving worldwide movement</span>.
         We travel through feeds, threads, and comment sections across the globe, leaving behind
         small acts of warmth. Every post we share and every comment we leave is a tiny gift
@@ -705,74 +751,154 @@
     <div class="modal-content">
       <button class="modal-close" id="closeModalBtn" aria-label="Close sticker collection">✕</button>
       <h2 class="modal-title" id="modalTitle">Sticker Collection</h2>
-      <p class="modal-subtitle"><span>20 limited edition</span> · hand‑drawn by Vinchenzo</p>
+      <p class="modal-subtitle"><span>20 limited edition</span> · tap copy or select any sticker to grab the code</p>
 
       <div class="sticker-grid">
-        <div class="sticker-item"><div class="sticker-char">☻/
+        <!-- each sticker is a code block, individually selectable and copyable -->
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Raise your F__ hand
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Have a great F__ day
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ We F__ care about YOU!
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ You F__ matter
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Keep F__ going
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Smile, F__ it's free
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ You're F__ doing great
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Take a F__ breath
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Be F__ kind today
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ One F__ step at a time
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ You are F__ enough
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ This F__ too shall pass
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Proud of F__ you
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Rest is F__ productive
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Your F__ effort counts
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Small F__ wins matter
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ You're not F__ alone
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Keep F__ shining
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Sending F__ good vibes
-/ \</div></div>
-        <div class="sticker-item"><div class="sticker-char">☻/
+/ \</div>
+        </div>
+
+        <div class="sticker-item">
+          <button class="copy-btn" data-copy>copy</button>
+          <div class="sticker-char">☻/
 /▌ Have a F__ lovely day
-/ \</div></div>
+/ \</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- JavaScript: modal open/close -->
+  <!-- JavaScript: modal open/close + copy functionality -->
   <script>
     (function() {
       const modal = document.getElementById('stickerModal');
@@ -781,7 +907,7 @@
 
       function openModal() {
         modal.classList.add('active');
-        document.body.style.overflow = 'hidden'; // prevent background scrolling
+        document.body.style.overflow = 'hidden';
       }
 
       function closeModal() {
@@ -789,10 +915,8 @@
         document.body.style.overflow = '';
       }
 
-      // open on banner click
       openBtn.addEventListener('click', openModal);
 
-      // also allow keyboard activation (Enter/Space) on the banner
       openBtn.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -800,22 +924,87 @@
         }
       });
 
-      // close on close button
       closeBtn.addEventListener('click', closeModal);
 
-      // close when clicking the overlay background (not the content)
       modal.addEventListener('click', function(e) {
         if (e.target === modal) {
           closeModal();
         }
       });
 
-      // close on Escape key
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && modal.classList.contains('active')) {
           closeModal();
         }
       });
+
+      // === COPY FUNCTIONALITY FOR EACH STICKER ===
+      // Handles both the copy button and direct text selection
+      const stickerItems = document.querySelectorAll('.sticker-item');
+
+      stickerItems.forEach(function(item) {
+        const copyBtn = item.querySelector('.copy-btn');
+        const charBlock = item.querySelector('.sticker-char');
+
+        // Copy button click
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const text = charBlock.textContent;
+            copyTextToClipboard(text, copyBtn);
+          });
+        }
+
+        // Also allow clicking the item to select all text (like code)
+        // But don't interfere with native text selection
+        item.addEventListener('click', function(e) {
+          if (e.target === copyBtn) return;
+          // Only select if user clicks on the code block itself
+          if (e.target === charBlock) {
+            // Let native selection happen; no action needed
+          }
+        });
+      });
+
+      // Helper: copy text to clipboard with visual feedback
+      function copyTextToClipboard(text, btn) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() {
+            showCopied(btn);
+          }).catch(function() {
+            fallbackCopy(text, btn);
+          });
+        } else {
+          fallbackCopy(text, btn);
+        }
+      }
+
+      function fallbackCopy(text, btn) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showCopied(btn);
+        } catch (err) {
+          alert('Press Ctrl+C (or Cmd+C) to copy the sticker code.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function showCopied(btn) {
+        if (!btn) return;
+        const originalText = btn.textContent;
+        btn.textContent = 'copied!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = originalText;
+          btn.classList.remove('copied');
+        }, 1200);
+      }
     })();
   </script>
 <!-- Default Statcounter code for Hello Vinchenzo
